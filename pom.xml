@@ -8,11 +8,11 @@
         <version>3.5.0</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>com.thescribble</groupId>
-    <artifactId>AIAgentExample</artifactId>
+    <groupId>net.irfan.langchain4j</groupId>
+    <artifactId>GenAIExample</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>AIAgentExample</name>
-    <description>Demo Project for AI Agent</description>
+    <name>GenAIExample</name>
+    <description>Demo Project for Gen AI</description>
     <url/>
     <licenses>
         <license/>

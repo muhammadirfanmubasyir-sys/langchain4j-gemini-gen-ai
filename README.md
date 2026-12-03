@@ -1,4 +1,4 @@
-# GeminiExample (AIAgentExample)
+# GeminiExample (GenAIExample)
 
 A minimal Spring Boot demo that generates images with **Google Gemini** through **LangChain4j** and serves them over a REST endpoint.
 
