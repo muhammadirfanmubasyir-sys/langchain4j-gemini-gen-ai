@@ -14,13 +14,22 @@ public class GeminiConfig {
     @Value("${gemini.api.key}")
     private String apiKey;
 
+    @Value("${gemini.model.name}")
+    private String modelName;
+
+    @Value("${gemini.model.aspect-ratio}")
+    private String aspectRatio;
+
+    @Value("${gemini.model.image-size}")
+    private String imageSize;
+
     @Bean
     public GoogleAiGeminiImageModel  geminiImageModel() {
         return GoogleAiGeminiImageModel.builder()
                 .apiKey(apiKey) // or use env, or hardcode // gemini-2.5-flash-image
-                .modelName("gemini-3-pro-image-preview") //gemini-3-pro-image-preview
-                .aspectRatio("16:9")
-                .imageSize("2K")
+                .modelName(modelName) //gemini-3-pro-image-preview
+                .aspectRatio(aspectRatio)
+                .imageSize(imageSize)
                 .build();
     }
 

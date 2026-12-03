@@ -4,6 +4,7 @@ import dev.langchain4j.data.image.Image;
 import dev.langchain4j.model.googleai.GoogleAiGeminiImageModel;
 import dev.langchain4j.model.output.Response;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
@@ -20,6 +21,9 @@ public class ImageController {
 
     private final GoogleAiGeminiImageModel imageModel;
 
+    @Value("${image.output.filename}")
+    private String outputFilename;
+
     @Autowired
     public ImageController(GoogleAiGeminiImageModel imageModel) {
         this.imageModel = imageModel;
@@ -35,7 +39,7 @@ public class ImageController {
         // Save the generated image to a file
         Image image = response.content();
         byte[] imageBytes = Base64.getDecoder().decode(image.base64Data());
-      //  Files.write(Paths.get("output.png"), imageBytes);
+      //  Files.write(Paths.get(outputFilename), imageBytes);
         ByteArrayResource byteArrayResource = new ByteArrayResource(imageBytes);
 
         return ResponseEntity.ok()
@@ -43,7 +47,7 @@ public class ImageController {
                 .contentLength(byteArrayResource.contentLength())
                 .header(  HttpHeaders.CONTENT_DISPOSITION,
                         ContentDisposition.attachment()
-                                .filename("D:\\output.png")
+                                .filename(outputFilename)
                                 .build().toString()
                 )
                 .body(byteArrayResource);
